@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开关灯</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #f5f5f5;
+            font-family: sans-serif;
+        }
+
+        .light-box {
+            width: 100px;
+            height: 100px;
+            background-color: gray;
+            margin-bottom: 20px;
+        }
+
+        .light-box.on {
+            background-color: yellow;
+        }
+
+        button {
+            padding: 10px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: white;
+        }
+
+        button:hover {
+            background-color: #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="light-box" id="lightBox"></div>
+    <button id="toggleBtn" onclick="toggleLight()">开灯</button>
+
+    <script>
+        let isOn = false;
+
+        function toggleLight() {
+            const box = document.getElementById('lightBox');
+            const btn = document.getElementById('toggleBtn');
+
+            if (isOn) {
+                box.classList.remove('on');
+                btn.textContent = '开灯';
+            } else {
+                box.classList.add('on');
+                btn.textContent = '关灯';
+            }
+
+            isOn = !isOn;
+        }
+    </script>
+</body>
+</html>
